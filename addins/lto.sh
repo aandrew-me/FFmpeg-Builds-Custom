@@ -1,5 +1,6 @@
 #!/bin/bash
-if [[ $TARGET != winarm64 ]]; then
+# shortcut: GCC 15.2.0 mingw-w64 ICEs in choose_baseaddr during LTO; re-enable win64 when GCC fixes it
+if [[ $TARGET != win* ]]; then
     FF_CONFIGURE="$FF_CONFIGURE --enable-lto"
 
     ffbuild_dockeraddin() {
