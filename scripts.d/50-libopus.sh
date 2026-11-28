@@ -32,7 +32,8 @@ ffbuild_dockerbuild() {
         )
     elif [[ $TARGET == win64 ]]; then
         # shortcut: GCC 15.2.0 ICEs in choose_baseaddr during LTO on silk_encode_pulses; remove when GCC fixes it
-        export CFLAGS="$CFLAGS -fno-lto"
+        export CFLAGS="${CFLAGS//-flto=auto/}"
+        export LDFLAGS="${LDFLAGS//-flto=auto/}"
     fi
 
     ./configure "${myconf[@]}"
