@@ -5,7 +5,7 @@ SCRIPT_COMMIT="93ee2ac73c32dcb567259fb83c564a424cd9fef7"
 
 ffbuild_enabled() {
     [[ $TARGET != linux* ]] && return -1
-    return 0
+    return -1
 }
 
 ffbuild_dockerbuild() {

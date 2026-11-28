@@ -5,7 +5,7 @@ SCRIPT_COMMIT="9f6fa42d902609bb9f77e4831d9183effad546f5"
 
 ffbuild_enabled() {
     (( $(ffbuild_ffver) > 501 )) || return -1
-    return 0
+    return -1
 }
 
 ffbuild_dockerbuild() {

@@ -4,7 +4,7 @@ SCRIPT_REPO="https://github.com/google/snappy.git"
 SCRIPT_COMMIT="cbea40d40c61c442be7ee0c9695b45ea1b5a3c8c"
 
 ffbuild_enabled() {
-    return 0
+    return -1
 }
 
 ffbuild_dockerbuild() {

@@ -4,7 +4,7 @@ SCRIPT_REPO="https://github.com/Netflix/vmaf.git"
 SCRIPT_COMMIT="e0d9b82d3b55de55927f1e7e7bd11f40a35de3e0"
 
 ffbuild_enabled() {
-    return 0
+    return -1
 }
 
 ffbuild_dockerbuild() {
