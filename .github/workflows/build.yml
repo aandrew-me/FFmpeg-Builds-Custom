@@ -186,7 +186,7 @@ jobs:
       fail-fast: false
       matrix:
         target: [win64,winarm64,linux64,linuxarm64]
-        variant: [gpl 8.0,gpl-shared 8.0, gpl 6.1, gpl-shared 6.1]
+        variant: [gpl 8.0 lto, gpl-shared 8.0 lto, gpl 6.1 lto, gpl-shared 6.1 lto]
     steps:
       - name: Free Disk-Space
         run: df -h && sudo apt-get clean && docker system prune -a -f && sudo rm -rf /opt/ghc /usr/local/.ghcup /usr/local/lib/android && df -h
@@ -207,7 +207,7 @@ jobs:
         id: imagename
         run: |
           IMG="${GITHUB_REPOSITORY,,}/${{ matrix.target }}-${{ matrix.variant }}"
-          IMG="${IMG/ /-}"
+          IMG="${IMG// /-}"
           echo "name=ghcr.io/${IMG}" >> $GITHUB_OUTPUT
           echo "rawname=${IMG#*/}" >> $GITHUB_OUTPUT
       - name: Get download cache key
@@ -253,7 +253,7 @@ jobs:
       fail-fast: false
       matrix:
         target: [win64,winarm64,linux64,linuxarm64]
-        variant:  [gpl 8.0,gpl-shared 8.0, gpl 6.1, gpl-shared 6.1]
+        variant: [gpl 8.0 lto, gpl-shared 8.0 lto, gpl 6.1 lto, gpl-shared 6.1 lto]
     steps:
       - name: Free Disk-Space
         run: df -h && sudo apt-get clean && docker system prune -a -f && sudo rm -rf /opt/ghc /usr/local/.ghcup /usr/local/lib/android && df -h
